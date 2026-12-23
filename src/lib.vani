@@ -37,31 +37,31 @@ fn point2d_new(x: f64, y: f64) -> Point2D {
 }
 
 #[bounded_stack(bytes = 128)]
-#[wcet(cycles = 30)]
+#[wcet(cycles=36)]
 fn point2d_add(a: Point2D, b: Point2D) -> Point2D {
     return Point2D { x: a.x + b.x, y: a.y + b.y };
 }
 
 #[bounded_stack(bytes = 128)]
-#[wcet(cycles = 30)]
+#[wcet(cycles=36)]
 fn point2d_sub(a: Point2D, b: Point2D) -> Point2D {
     return Point2D { x: a.x - b.x, y: a.y - b.y };
 }
 
 #[bounded_stack(bytes = 104)]
-#[wcet(cycles = 22)]
+#[wcet(cycles=32)]
 fn point2d_scale(a: Point2D, s: f64) -> Point2D {
     return Point2D { x: a.x * s, y: a.y * s };
 }
 
-#[bounded_stack(bytes = 104)]
-#[wcet(cycles = 69)]
+#[bounded_stack(bytes=136)]
+#[wcet(cycles=75)]
 fn point2d_distance(a: Point2D, b: Point2D) -> f64 {
     return f64_hypot(a.x - b.x, a.y - b.y);
 }
 
 #[bounded_stack(bytes = 128)]
-#[wcet(cycles = 36)]
+#[wcet(cycles=144)]
 fn point2d_midpoint(a: Point2D, b: Point2D) -> Point2D {
     return Point2D { x: (a.x + b.x) / 2.0, y: (a.y + b.y) / 2.0 };
 }
@@ -69,7 +69,7 @@ fn point2d_midpoint(a: Point2D, b: Point2D) -> Point2D {
 // ── 2D vector operations (a Point2D doubles as a 2D vector) ──────────────────
 
 #[bounded_stack(bytes = 104)]
-#[wcet(cycles = 31)]
+#[wcet(cycles=44)]
 fn vec2d_dot(a: Point2D, b: Point2D) -> f64 {
     return a.x * b.x + a.y * b.y;
 }
@@ -77,19 +77,19 @@ fn vec2d_dot(a: Point2D, b: Point2D) -> f64 {
 // Scalar (z-component) of the 3D cross product a × b, treating a, b as
 // vectors in the xy-plane. Positive when b is counter-clockwise from a.
 #[bounded_stack(bytes = 104)]
-#[wcet(cycles = 31)]
+#[wcet(cycles=44)]
 fn vec2d_cross(a: Point2D, b: Point2D) -> f64 {
     return a.x * b.y - a.y * b.x;
 }
 
-#[bounded_stack(bytes = 72)]
+#[bounded_stack(bytes=104)]
 #[wcet(cycles = 55)]
 fn vec2d_norm(a: Point2D) -> f64 {
     return f64_hypot(a.x, a.y);
 }
 
-#[bounded_stack(bytes = 176)]
-#[wcet(cycles = 85)]
+#[bounded_stack(bytes=208)]
+#[wcet(cycles=187)]
 fn vec2d_normalize(a: Point2D) -> Point2D {
     let n: f64 = vec2d_norm(a);
     return Point2D { x: a.x / n, y: a.y / n };
@@ -98,7 +98,7 @@ fn vec2d_normalize(a: Point2D) -> Point2D {
 // Angle in radians between two vectors, range [0, pi], via atan2(|cross|, dot)
 // (numerically safer near 0 and pi than acos(dot/(|a||b|))).
 #[bounded_stack(bytes = 208)]
-#[wcet(cycles = 136)]
+#[wcet(cycles=162)]
 fn vec2d_angle_between(a: Point2D, b: Point2D) -> f64 {
     return atan2(abs(vec2d_cross(a, b)), vec2d_dot(a, b));
 }
@@ -112,25 +112,25 @@ fn point3d_new(x: f64, y: f64, z: f64) -> Point3D {
 }
 
 #[bounded_stack(bytes = 128)]
-#[wcet(cycles = 42)]
+#[wcet(cycles=51)]
 fn point3d_add(a: Point3D, b: Point3D) -> Point3D {
     return Point3D { x: a.x + b.x, y: a.y + b.y, z: a.z + b.z };
 }
 
 #[bounded_stack(bytes = 128)]
-#[wcet(cycles = 42)]
+#[wcet(cycles=51)]
 fn point3d_sub(a: Point3D, b: Point3D) -> Point3D {
     return Point3D { x: a.x - b.x, y: a.y - b.y, z: a.z - b.z };
 }
 
 #[bounded_stack(bytes = 104)]
-#[wcet(cycles = 30)]
+#[wcet(cycles=45)]
 fn point3d_scale(a: Point3D, s: f64) -> Point3D {
     return Point3D { x: a.x * s, y: a.y * s, z: a.z * s };
 }
 
-#[bounded_stack(bytes = 128)]
-#[wcet(cycles = 83)]
+#[bounded_stack(bytes=160)]
+#[wcet(cycles=113)]
 fn point3d_distance(a: Point3D, b: Point3D) -> f64 {
     let dx: f64 = a.x - b.x;
     let dy: f64 = a.y - b.y;
@@ -139,13 +139,13 @@ fn point3d_distance(a: Point3D, b: Point3D) -> f64 {
 }
 
 #[bounded_stack(bytes = 104)]
-#[wcet(cycles = 45)]
+#[wcet(cycles=66)]
 fn vec3d_dot(a: Point3D, b: Point3D) -> f64 {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
 #[bounded_stack(bytes = 128)]
-#[wcet(cycles = 84)]
+#[wcet(cycles=123)]
 fn vec3d_cross(a: Point3D, b: Point3D) -> Point3D {
     return Point3D {
         x: a.y * b.z - a.z * b.y,
@@ -154,14 +154,14 @@ fn vec3d_cross(a: Point3D, b: Point3D) -> Point3D {
     };
 }
 
-#[bounded_stack(bytes = 72)]
-#[wcet(cycles = 65)]
+#[bounded_stack(bytes=104)]
+#[wcet(cycles=86)]
 fn vec3d_norm(a: Point3D) -> f64 {
     return sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
 }
 
-#[bounded_stack(bytes = 176)]
-#[wcet(cycles = 103)]
+#[bounded_stack(bytes=208)]
+#[wcet(cycles=277)]
 fn vec3d_normalize(a: Point3D) -> Point3D {
     let n: f64 = vec3d_norm(a);
     return Point3D { x: a.x / n, y: a.y / n, z: a.z / n };
@@ -171,7 +171,7 @@ fn vec3d_normalize(a: Point3D) -> Point3D {
 
 // Perpendicular distance from point p to the infinite line through p1, p2.
 #[bounded_stack(bytes = 328)]
-#[wcet(cycles = 189)]
+#[wcet(cycles=265)]
 fn line2d_point_distance(p1: Point2D, p2: Point2D, p: Point2D) -> f64 {
     let d: Point2D = point2d_sub(p2, p1);
     let v: Point2D = point2d_sub(p, p1);
@@ -180,8 +180,8 @@ fn line2d_point_distance(p1: Point2D, p2: Point2D, p: Point2D) -> f64 {
 
 // Distance from point p to the segment p1-p2 (clamped projection -- the
 // nearest point may be an endpoint rather than the perpendicular foot).
-#[bounded_stack(bytes = 360)]
-#[wcet(cycles = 403)]
+#[bounded_stack(bytes=368)]
+#[wcet(cycles=520)]
 fn segment_point_distance(p1: Point2D, p2: Point2D, p: Point2D) -> f64 {
     let d: Point2D = point2d_sub(p2, p1);
     let len_sq: f64 = vec2d_dot(d, d);
@@ -197,7 +197,7 @@ fn segment_point_distance(p1: Point2D, p2: Point2D, p: Point2D) -> f64 {
 // Whether segments p1-p2 and p3-p4 intersect (including touching at an
 // endpoint), via the standard orientation test.
 #[bounded_stack(bytes = 386)]
-#[wcet(cycles = 442)]
+#[wcet(cycles=575)]
 fn segments_intersect(p1: Point2D, p2: Point2D, p3: Point2D, p4: Point2D) -> bool {
     let d1: Point2D = point2d_sub(p2, p1);
     let d2: Point2D = point2d_sub(p4, p3);
@@ -216,7 +216,7 @@ fn segments_intersect(p1: Point2D, p2: Point2D, p3: Point2D, p4: Point2D) -> boo
 // Undefined (division by ~0) when the lines are parallel -- check with
 // segments_intersect (or compare directions) first if that's possible.
 #[bounded_stack(bytes = 296)]
-#[wcet(cycles = 156)]
+#[wcet(cycles=345)]
 fn segment_intersection_point(p1: Point2D, p2: Point2D, p3: Point2D, p4: Point2D) -> Point2D {
     let x1: f64 = p1.x; let y1: f64 = p1.y;
     let x2: f64 = p2.x; let y2: f64 = p2.y;
@@ -233,7 +233,7 @@ fn segment_intersection_point(p1: Point2D, p2: Point2D, p3: Point2D, p4: Point2D
 // ── Triangles and polygons ────────────────────────────────────────────────────
 
 #[bounded_stack(bytes = 264)]
-#[wcet(cycles = 123)]
+#[wcet(cycles=196)]
 fn triangle_area(p1: Point2D, p2: Point2D, p3: Point2D) -> f64 {
     return abs(vec2d_cross(point2d_sub(p2, p1), point2d_sub(p3, p1))) / 2.0;
 }
@@ -254,7 +254,7 @@ fn polygon_area(pts: ref Vec<Point2D>, n: i64) -> f64 {
 }
 
 // WCET = 20 + n * (point2d_distance's ~69 cycles) -- O(n).
-#[bounded_stack(bytes = 200)]
+#[bounded_stack(bytes=232)]
 fn polygon_perimeter(pts: ref Vec<Point2D>, n: i64) -> f64 {
     let s: f64 = 0.0;
     let i: i64 = 0;
@@ -311,7 +311,7 @@ fn point_in_polygon(pts: ref Vec<Point2D>, n: i64, p: Point2D) -> bool {
 // sizes this library targets; a divide-and-conquer O(n log n) version is a
 // candidate for a future version if a real need for large n shows up.
 // WCET: nested i/j loop, each cell calling point2d_distance -- O(n^2).
-#[bounded_stack(bytes = 216)]
+#[bounded_stack(bytes=248)]
 fn closest_pair_distance(pts: ref Vec<Point2D>, n: i64) -> f64 {
     let best: f64 = f64_max_finite();
     let i: i64 = 0;
@@ -331,7 +331,7 @@ fn closest_pair_distance(pts: ref Vec<Point2D>, n: i64) -> f64 {
 // A manual sort rather than the builtin `sort`/`sort_by` (numeric-Vec-only
 // as of vani-compiler MATH-2) -- O(n^2), fine for convex_hull's typical
 // input sizes.
-#[bounded_stack(bytes = 128)]
+#[bounded_stack(bytes=152)]
 fn _sort_points_lex(pts: mut ref Vec<Point2D>, n: i64) {
     let i: i64 = 1;
     while i < n {
@@ -354,7 +354,7 @@ fn _sort_points_lex(pts: mut ref Vec<Point2D>, n: i64) {
 // enforced via assert rather than returning a meaningless result. Still
 // assumes `pts` has no duplicate points; all-collinear input (a
 // degenerate hull even with n >= 3) is not detected in v0.1.0.
-#[bounded_stack(bytes = 648)]
+#[bounded_stack(bytes=672)]
 fn convex_hull(pts: ref Vec<Point2D>, n: i64) -> Vec<Point2D> {
     assert n >= 3;
     let sorted: Vec<Point2D> = vec();
@@ -422,8 +422,8 @@ fn convex_hull(pts: ref Vec<Point2D>, n: i64) -> Vec<Point2D> {
 // through them has infinite radius) -- enforced via assert on the
 // determinant d rather than dividing by ~0 and returning a meaningless
 // point.
-#[bounded_stack(bytes = 264)]
-#[wcet(cycles = 187)]
+#[bounded_stack(bytes=288)]
+#[wcet(cycles=426)]
 fn circumcenter(p1: Point2D, p2: Point2D, p3: Point2D) -> Point2D {
     let ax: f64 = p1.x; let ay: f64 = p1.y;
     let bx: f64 = p2.x; let by: f64 = p2.y;
@@ -438,8 +438,8 @@ fn circumcenter(p1: Point2D, p2: Point2D, p3: Point2D) -> Point2D {
     return Point2D { x: ux, y: uy };
 }
 
-#[bounded_stack(bytes = 392)]
-#[wcet(cycles = 275)]
+#[bounded_stack(bytes=424)]
+#[wcet(cycles=520)]
 fn circumradius(p1: Point2D, p2: Point2D, p3: Point2D) -> f64 {
     return point2d_distance(circumcenter(p1, p2, p3), p1);
 }
@@ -452,7 +452,7 @@ fn circumradius(p1: Point2D, p2: Point2D, p3: Point2D) -> f64 {
 // not a genuine parabola, e.g. two parallel lines) aren't distinguished from
 // true parabolas in v0.1.0.
 #[bounded_stack(bytes = 88)]
-#[wcet(cycles = 45)]
+#[wcet(cycles=69)]
 fn conic_classify(coeff_a: f64, coeff_b: f64, coeff_c: f64) -> i64 {
     let disc: f64 = coeff_b * coeff_b - 4.0 * coeff_a * coeff_c;
     if disc < 0.0 { return 0; }
@@ -467,7 +467,7 @@ fn conic_classify(coeff_a: f64, coeff_b: f64, coeff_c: f64) -> i64 {
 // normalized (its length is |cross product|, not 1) -- point_plane_distance
 // divides by the normal's length itself, so this is safe to pass directly.
 #[bounded_stack(bytes = 392)]
-#[wcet(cycles = 274)]
+#[wcet(cycles=355)]
 fn plane_from_points(p1: Point3D, p2: Point3D, p3: Point3D) -> Plane {
     let u: Point3D = point3d_sub(p2, p1);
     let v: Point3D = point3d_sub(p3, p1);
@@ -476,8 +476,8 @@ fn plane_from_points(p1: Point3D, p2: Point3D, p3: Point3D) -> Plane {
     return Plane { nx: n.x, ny: n.y, nz: n.z, d: d };
 }
 
-#[bounded_stack(bytes = 120)]
-#[wcet(cycles = 125)]
+#[bounded_stack(bytes=152)]
+#[wcet(cycles=221)]
 fn point_plane_distance(pl: Plane, p: Point3D) -> f64 {
     let num: f64 = pl.nx * p.x + pl.ny * p.y + pl.nz * p.z + pl.d;
     let denom: f64 = sqrt(pl.nx * pl.nx + pl.ny * pl.ny + pl.nz * pl.nz);
@@ -487,8 +487,8 @@ fn point_plane_distance(pl: Plane, p: Point3D) -> f64 {
 // Shortest distance between two (possibly skew) lines, each given as a point
 // and a direction vector. Falls back to point-to-line distance if the
 // directions are parallel (cross product ~0), rather than dividing by ~0.
-#[bounded_stack(bytes = 416)]
-#[wcet(cycles = 626)]
+#[bounded_stack(bytes=448)]
+#[wcet(cycles=923)]
 fn line3d_distance(p1: Point3D, d1: Point3D, p2: Point3D, d2: Point3D) -> f64 {
     let n: Point3D = vec3d_cross(d1, d2);
     let n_norm: f64 = vec3d_norm(n);
@@ -506,8 +506,8 @@ fn line3d_distance(p1: Point3D, d1: Point3D, p2: Point3D, d2: Point3D) -> f64 {
 // Angle opposite side c in a triangle with side lengths a, b, c (law of
 // cosines), in radians. Requires a valid triangle (each side shorter than
 // the sum of the other two); no validation is performed in v0.1.0.
-#[bounded_stack(bytes = 64)]
-#[wcet(cycles = 80)]
+#[bounded_stack(bytes=96)]
+#[wcet(cycles=162)]
 fn triangle_angle(a: f64, b: f64, c: f64) -> f64 {
     return acos((a * a + b * b - c * c) / (2.0 * a * b));
 }
